@@ -1,0 +1,775 @@
+******************************************************************************
+            TI ARM Clang Linker PC v4.0.4                      
+******************************************************************************
+>> Linked Fri Jun 12 09:17:29 2026
+
+OUTPUT FILE NAME:   <BMS_MCU_FW_v03.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 000036e1
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  00003a50  0001c5b0  R  X
+  SRAM                  20200000   00008000  00000367  00007c99  RW X
+  BCR_CONFIG            41c00000   000000ff  00000000  000000ff  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00003a50   00003a50    r-x
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    000037e0   000037e0    r-x .text
+  000038a0    000038a0    00000160   00000160    r-- .rodata
+  00003a00    00003a00    00000050   00000050    r-- .cinit
+20200000    20200000    00000169   00000000    rw-
+  20200000    20200000    000000ce   00000000    rw- .bss
+  202000d0    202000d0    00000099   00000000    rw- .data
+20207e00    20207e00    00000200   00000000    rw-
+  20207e00    20207e00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g350x_ticlang.o (.intvecs)
+
+.text      0    000000c0    000037e0     
+                  000000c0    000009fe     BQ769x2_protocol.o (.text.BQ769x2_Init)
+                  00000abe    00000002     startup_mspm0g350x_ticlang.o (.text.Default_Handler)
+                  00000ac0    000002a8     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSCTL_SYSPLL_init)
+                  00000d68    0000024c     CAN.o (.text.CAN_BMS_send_soc_soh_stat)
+                  00000fb4    00000214     driverlib.a : dl_mcan.o (.text.DL_MCAN_msgRAMConfig)
+                  000011c8    00000214     BQ34Z100.o (.text.bq_read_word)
+                  000013dc    000001cc     main.o (.text.main)
+                  000015a8    00000192     libclang_rt.builtins.a : adddf3.S.obj (.text.adddf3_subdf3)
+                  0000173a    00000002                            : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  0000173c    0000018c     BQ769x2_protocol.o (.text.BQ769x2_ReadAllVoltages)
+                  000018c8    00000180     I2C_communication.o (.text.I2C_ReadReg)
+                  00001a48    00000134     CAN.o (.text.CAN_BMS_send_vcell)
+                  00001b7c    0000012c     BQ769x2_protocol.o (.text.BQ769x2_ReadSafetyStatus)
+                  00001ca8    0000010c     driverlib.a : dl_mcan.o (.text.DL_MCAN_readMsgRam)
+                  00001db4    000000f8     BQ769x2_protocol.o (.text.BQ769x2_ReadAllTemperatures)
+                  00001eac    000000f4     driverlib.a : dl_mcan.o (.text.DL_MCAN_writeMsgRam)
+                  00001fa0    000000e4                 : dl_mcan.o (.text.DL_MCAN_config)
+                  00002084    000000e4     libclang_rt.builtins.a : muldf3.S.obj (.text.__muldf3)
+                  00002168    000000dc     driverlib.a : dl_mcan.o (.text.DL_MCAN_init)
+                  00002244    000000dc                 : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_configSYSPLL)
+                  00002320    000000d8                 : dl_mcan.o (.text.DL_MCAN_setBitTime)
+                  000023f8    000000d8     ti_msp_dl_config.o (.text.SYSCFG_DL_MCAN0_init)
+                  000024d0    000000d4     I2C_communication.o (.text.I2C1_IRQHandler)
+                  000025a4    000000c4     CAN.o (.text.CAN_BMS_send_temps)
+                  00002668    000000bc     BQ769x2_protocol.o (.text.BQ769x2_ReadCBStatus)
+                  00002724    000000b8     BQ34Z100.o (.text.bq_read_all)
+                  000027dc    000000a0     I2C_communication.o (.text.I2C_WriteReg)
+                  0000287c    0000009c     CAN.o (.text.CAN_BMS_send_all)
+                  00002918    0000009a     libc.a : memcpy16.S.obj (.text:memcpy)
+                  000029b2    00000002     --HOLE-- [fill = 0]
+                  000029b4    00000098     CAN.o (.text.CAN_BMS_send_current)
+                  00002a4c    00000098     main.o (.text.Charger_State)
+                  00002ae4    00000094     BQ769x2_protocol.o (.text.BQ769x2_ReadPFStatus)
+                  00002b78    0000008c     BQ769x2_protocol.o (.text.BQ769x2_ReadPassQ)
+                  00002c04    0000008c     libclang_rt.builtins.a : mulsf3.S.obj (.text.__mulsf3)
+                  00002c90    00000088     main.o (.text.CANFD0_IRQHandler)
+                  00002d18    00000084     BQ769x2_protocol.o (.text.delayUS)
+                  00002d9c    00000082     libclang_rt.builtins.a : divsf3.S.obj (.text.__divsf3)
+                  00002e1e    00000002     --HOLE-- [fill = 0]
+                  00002e20    00000080     CAN.o (.text.CAN_BMS_send_vtot)
+                  00002ea0    0000007c     CAN.o (.text.CAN_BMS_handle_rx)
+                  00002f1c    0000007c     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSCTL_init)
+                  00002f98    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00003014    0000000c     driverlib.a : dl_mcan.o (.text.DL_MCAN_getIntrStatus)
+                  00003020    00000074     libclang_rt.builtins.a : truncdfsf2.S.obj (.text.__truncdfsf2)
+                  00003094    0000006c     BQ769x2_protocol.o (.text.BQ769x2_ReadFETStatus)
+                  00003100    00000062     libclang_rt.builtins.a : aeabi_fcmp.S.obj (.text.__aeabi_fcmp)
+                  00003162    0000005e     driverlib.a : dl_i2c.o (.text.DL_I2C_fillControllerTXFIFO)
+                  000031c0    0000005c     ti_msp_dl_config.o (.text.SYSCFG_DL_GPIO_init)
+                  0000321c    00000058     ti_msp_dl_config.o (.text.SYSCFG_DL_I2C_0_init)
+                  00003274    00000044     driverlib.a : dl_mcan.o (.text.DL_MCAN_getRevisionId)
+                  000032b8    00000040     BQ769x2_protocol.o (.text.BQ769x2_ReadAlarmStatus)
+                  000032f8    00000040     BQ769x2_protocol.o (.text.BQ769x2_ReadCurrent)
+                  00003338    00000040     driverlib.a : dl_mcan.o (.text.DL_MCAN_writeRxFIFOAck)
+                  00003378    00000040     ti_msp_dl_config.o (.text.SYSCFG_DL_initPower)
+                  000033b8    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text.__aeabi_uidivmod)
+                  000033f8    0000003c     driverlib.a : dl_i2c.o (.text.DL_I2C_flushControllerTXFIFO)
+                  00003434    0000003c     libclang_rt.builtins.a : floatsisf.S.obj (.text.__floatsisf)
+                  00003470    0000003c                            : comparesf2.S.obj (.text.__gtsf2)
+                  000034ac    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  000034e8    0000003a     libclang_rt.builtins.a : comparesf2.S.obj (.text.__eqsf2)
+                  00003522    00000002     --HOLE-- [fill = 0]
+                  00003524    0000003a                            : muldsi3.S.obj (.text.__muldsi3)
+                  0000355e    00000002     --HOLE-- [fill = 0]
+                  00003560    00000038     driverlib.a : dl_mcan.o (.text.DL_MCAN_getRxFIFOStatus)
+                  00003598    00000038     libclang_rt.builtins.a : fixsfsi.S.obj (.text.__fixsfsi)
+                  000035d0    00000034     driverlib.a : dl_mcan.o (.text.DL_MCAN_TXBufAddReq)
+                  00003604    00000034                 : dl_mcan.o (.text.DL_MCAN_setExtIDAndMask)
+                  00003638    0000002c                 : dl_mcan.o (.text.DL_MCAN_addExtMsgIDFilter)
+                  00003664    0000002c     libclang_rt.builtins.a : floatsidf.S.obj (.text.__floatsidf)
+                  00003690    00000028     BQ769x2_protocol.o (.text.CommandSubcommands)
+                  000036b8    00000028     libclang_rt.builtins.a : floatunsisf.S.obj (.text.__floatunsisf)
+                  000036e0    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00003708    00000026     driverlib.a : dl_i2c.o (.text.DL_I2C_setClockConfig)
+                  0000372e    00000002     --HOLE-- [fill = 0]
+                  00003730    00000024                 : dl_mcan.o (.text.DL_MCAN_setClockConfig)
+                  00003754    00000024     ti_msp_dl_config.o (.text.SYSCFG_DL_init)
+                  00003778    0000001c     driverlib.a : dl_mcan.o (.text.DL_MCAN_enableIntr)
+                  00003794    0000001c                 : dl_mcan.o (.text.DL_MCAN_enableIntrLine)
+                  000037b0    0000001c                 : dl_mcan.o (.text.DL_MCAN_selectIntrLine)
+                  000037cc    0000001c                 : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_configFCC)
+                  000037e8    00000018                 : dl_mcan.o (.text.DL_MCAN_setOpMode)
+                  00003800    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00003816    00000002     --HOLE-- [fill = 0]
+                  00003818    00000014     driverlib.a : dl_mcan.o (.text.DL_MCAN_clearIntrStatus)
+                  0000382c    00000012     libc.a : copy_decompress_none.c.obj (.text:decompress:none)
+                  0000383e    00000002     --HOLE-- [fill = 0]
+                  00003840    00000010     driverlib.a : dl_mcan.o (.text.DL_MCAN_getOpMode)
+                  00003850    00000010                 : dl_mcan.o (.text.DL_MCAN_isMemInitDone)
+                  00003860    0000000c                 : dl_mcan.o (.text.DL_MCAN_getTxBufReqPend)
+                  0000386c    0000000a                 : dl_common.o (.text.DL_Common_delayCycles)
+                  00003876    00000002     --HOLE-- [fill = 0]
+                  00003878    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  00003880    00000006     libc.a : exit.c.obj (.text:abort)
+                  00003886    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  0000388a    00000004     startup_mspm0g350x_ticlang.o (.text.Reset_Handler)
+                  0000388e    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  00003892    0000000e     --HOLE-- [fill = 0]
+
+.cinit     0    00003a00    00000050     
+                  00003a00    00000025     (.cinit..data.load) [load image, compression = lzss]
+                  00003a25    00000003     --HOLE-- [fill = 0]
+                  00003a28    0000000c     (__TI_handler_table)
+                  00003a34    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00003a3c    00000010     (__TI_cinit_table)
+                  00003a4c    00000004     --HOLE-- [fill = 0]
+
+.rodata    0    000038a0    00000160     
+                  000038a0    00000060     ti_msp_dl_config.o (.rodata.gMCAN0MsgRAMConfigParams)
+                  00003900    00000040     driverlib.a : dl_mcan.o (.rodata..L__const.DL_MCAN_getDataSize.dataSize)
+                  00003940    00000034     ti_msp_dl_config.o (.rodata.gMCAN0InitParams)
+                  00003974    00000028     ti_msp_dl_config.o (.rodata.gSYSPLLConfig)
+                  0000399c    00000020     driverlib.a : dl_mcan.o (.rodata.cst32)
+                  000039bc    00000020     ti_msp_dl_config.o (.rodata.gMCAN0BitTimes)
+                  000039dc    00000010     ti_msp_dl_config.o (.rodata.gMCAN0ExtFiltelem)
+                  000039ec    0000000d     CAN.o (.rodata.cell_map)
+                  000039f9    00000001     --HOLE-- [fill = 0]
+                  000039fa    00000004     ti_msp_dl_config.o (.rodata.gMCAN0ClockConf)
+                  000039fe    00000002     ti_msp_dl_config.o (.rodata.gI2C_0ClockConfig)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+.bss       0    20200000    000000ce     UNINITIALIZED
+                  20200000    00000098     (.common:gMCAN0Backup)
+                  20200098    00000010     (.common:gRxPacket)
+                  202000a8    00000004     (.common:AccumulatedCharge_Frac)
+                  202000ac    00000004     (.common:AccumulatedCharge_Int)
+                  202000b0    00000004     (.common:AccumulatedCharge_Time)
+                  202000b4    00000004     (.common:gRxCount)
+                  202000b8    00000004     (.common:gRxLen)
+                  202000bc    00000004     (.common:gTxCount)
+                  202000c0    00000004     (.common:gTxLen)
+                  202000c4    00000002     (.common:CB_ActiveCells)
+                  202000c6    00000001     (.common:FET_Status)
+                  202000c7    00000001     (.common:gI2cControllerStatus)
+                  202000c8    00000001     (.common:value_PFStatusA)
+                  202000c9    00000001     (.common:value_PFStatusB)
+                  202000ca    00000001     (.common:value_PFStatusC)
+                  202000cb    00000001     (.common:value_SafetyStatusA)
+                  202000cc    00000001     (.common:value_SafetyStatusB)
+                  202000cd    00000001     (.common:value_SafetyStatusC)
+
+.data      0    202000d0    00000099     UNINITIALIZED
+                  202000d0    00000020     BQ769x2_protocol.o (.data.CellVoltage)
+                  202000f0    00000020     BQ769x2_protocol.o (.data.RX_32Byte)
+                  20200110    00000012     main.o (.data.batt)
+                  20200122    00000010     I2C_communication.o (.data.gTxPacket)
+                  20200132    00000002     BQ769x2_protocol.o (.data.AlarmBits)
+                  20200134    0000000c     BQ769x2_protocol.o (.data.Temperature)
+                  20200140    00000004     CAN.o (.data.gPingRxCount)
+                  20200144    00000002     BQ769x2_protocol.o (.data.Batt_Status)
+                  20200146    00000002     main.o (.data.Charger_State.cnt)
+                  20200148    00000002     BQ769x2_protocol.o (.data.LD_Voltage)
+                  2020014a    00000002     BQ769x2_protocol.o (.data.MFG_Status)
+                  2020014c    00000002     BQ769x2_protocol.o (.data.Pack_Current)
+                  2020014e    00000002     BQ769x2_protocol.o (.data.Pack_Voltage)
+                  20200150    00000002     BQ769x2_protocol.o (.data.RX_data)
+                  20200152    00000002     BQ769x2_protocol.o (.data.Stack_Voltage)
+                  20200154    00000001     main.o (.data.BQcommEn)
+                  20200155    00000001     main.o (.data.CANcommEn)
+                  20200156    00000001     BQ769x2_protocol.o (.data.CHG)
+                  20200157    00000001     main.o (.data.DCDC_EN)
+                  20200158    00000001     BQ769x2_protocol.o (.data.DSG)
+                  20200159    00000001     main.o (.data.FETsEN)
+                  2020015a    00000001     main.o (.data.FGcommEn)
+                  2020015b    00000001     BQ769x2_protocol.o (.data.OCC_Fault)
+                  2020015c    00000001     BQ769x2_protocol.o (.data.OCD1_Fault)
+                  2020015d    00000001     BQ769x2_protocol.o (.data.OCD2_Fault)
+                  2020015e    00000001     BQ769x2_protocol.o (.data.OTC_Fault)
+                  2020015f    00000001     BQ769x2_protocol.o (.data.OTD_Fault)
+                  20200160    00000001     BQ769x2_protocol.o (.data.OV_Fault)
+                  20200161    00000001     BQ769x2_protocol.o (.data.PCHG)
+                  20200162    00000001     BQ769x2_protocol.o (.data.PDSG)
+                  20200163    00000001     BQ769x2_protocol.o (.data.ProtectionsTriggered)
+                  20200164    00000001     BQ769x2_protocol.o (.data.SCD_Fault)
+                  20200165    00000001     BQ769x2_protocol.o (.data.UTC_Fault)
+                  20200166    00000001     BQ769x2_protocol.o (.data.UTD_Fault)
+                  20200167    00000001     BQ769x2_protocol.o (.data.UV_Fault)
+                  20200168    00000001     main.o (.data.state)
+
+.stack     0    20207e00    00000200     UNINITIALIZED
+                  20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207e04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    .\
+       BQ769x2_protocol.o             4386    0         128    
+       ti_msp_dl_config.o             1300    242       152    
+       CAN.o                          1652    13        4      
+       I2C_communication.o            756     0         49     
+       main.o                         748     0         26     
+       BQ34Z100.o                     716     0         0      
+       startup_mspm0g350x_ticlang.o   6       192       0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         9564    447       359    
+                                                               
+    C:/ti/mspm0_sdk_2_10_00_04/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a
+       dl_mcan.o                      2264    96        0      
+       dl_sysctl_mspm0g1x0x_g3x0x.o   248     0         0      
+       dl_i2c.o                       192     0         0      
+       dl_common.o                    10      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         2714    96        0      
+                                                               
+    C:\ti\ccs2050\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+       memcpy16.S.obj                 154     0         0      
+       copy_decompress_lzss.c.obj     124     0         0      
+       autoinit.c.obj                 60      0         0      
+       boot_cortex_m.c.obj            40      0         0      
+       copy_zero_init.c.obj           22      0         0      
+       copy_decompress_none.c.obj     18      0         0      
+       exit.c.obj                     6       0         0      
+       pre_init.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         428     0         0      
+                                                               
+    C:\ti\ccs2050\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+       hostexit.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         4       0         0      
+                                                               
+    C:\ti\ccs2050\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/libclang_rt.builtins.a
+       adddf3.S.obj                   402     0         0      
+       muldf3.S.obj                   228     0         0      
+       mulsf3.S.obj                   140     0         0      
+       divsf3.S.obj                   130     0         0      
+       comparesf2.S.obj               118     0         0      
+       truncdfsf2.S.obj               116     0         0      
+       aeabi_fcmp.S.obj               98      0         0      
+       aeabi_uidivmod.S.obj           64      0         0      
+       floatsisf.S.obj                60      0         0      
+       muldsi3.S.obj                  58      0         0      
+       fixsfsi.S.obj                  56      0         0      
+       floatsidf.S.obj                44      0         0      
+       floatunsisf.S.obj              40      0         0      
+       aeabi_memcpy.S.obj             8       0         0      
+       aeabi_div0.c.obj               2       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1564    0         0      
+                                                               
+       Stack:                         0       0         512    
+       Linker Generated:              0       73        0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   14274   616       871    
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00003a3c records: 2, size/record: 8, table size: 16
+	.data: load addr=00003a00, load size=00000025 bytes, run addr=202000d0, run size=00000099 bytes, compression=lzss
+	.bss: load addr=00003a34, load size=00000008 bytes, run addr=20200000, run size=000000ce bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00003a28 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+00000abf  ADC0_IRQHandler               
+00000abf  ADC1_IRQHandler               
+00000abf  AES_IRQHandler                
+202000a8  AccumulatedCharge_Frac        
+202000ac  AccumulatedCharge_Int         
+202000b0  AccumulatedCharge_Time        
+20200132  AlarmBits                     
+000000c1  BQ769x2_Init                  
+000032b9  BQ769x2_ReadAlarmStatus       
+00001db5  BQ769x2_ReadAllTemperatures   
+0000173d  BQ769x2_ReadAllVoltages       
+00002669  BQ769x2_ReadCBStatus          
+000032f9  BQ769x2_ReadCurrent           
+00003095  BQ769x2_ReadFETStatus         
+00002ae5  BQ769x2_ReadPFStatus          
+00002b79  BQ769x2_ReadPassQ             
+00001b7d  BQ769x2_ReadSafetyStatus      
+20200154  BQcommEn                      
+20200144  Batt_Status                   
+00003886  C$$EXIT                       
+00002c91  CANFD0_IRQHandler             
+00002ea1  CAN_BMS_handle_rx             
+0000287d  CAN_BMS_send_all              
+000029b5  CAN_BMS_send_current          
+00000d69  CAN_BMS_send_soc_soh_stat     
+000025a5  CAN_BMS_send_temps            
+00001a49  CAN_BMS_send_vcell            
+00002e21  CAN_BMS_send_vtot             
+20200155  CANcommEn                     
+202000c4  CB_ActiveCells                
+20200156  CHG                           
+202000d0  CellVoltage                   
+00002a4d  Charger_State                 
+00003691  CommandSubcommands            
+00000abf  DAC0_IRQHandler               
+20200157  DCDC_EN                       
+0000386d  DL_Common_delayCycles         
+00003163  DL_I2C_fillControllerTXFIFO   
+000033f9  DL_I2C_flushControllerTXFIFO  
+00003709  DL_I2C_setClockConfig         
+000035d1  DL_MCAN_TXBufAddReq           
+00003639  DL_MCAN_addExtMsgIDFilter     
+00003819  DL_MCAN_clearIntrStatus       
+00001fa1  DL_MCAN_config                
+00003779  DL_MCAN_enableIntr            
+00003795  DL_MCAN_enableIntrLine        
+00003015  DL_MCAN_getIntrStatus         
+00003841  DL_MCAN_getOpMode             
+00003275  DL_MCAN_getRevisionId         
+00003561  DL_MCAN_getRxFIFOStatus       
+00003861  DL_MCAN_getTxBufReqPend       
+00002169  DL_MCAN_init                  
+00003851  DL_MCAN_isMemInitDone         
+00000fb5  DL_MCAN_msgRAMConfig          
+00001ca9  DL_MCAN_readMsgRam            
+000037b1  DL_MCAN_selectIntrLine        
+00002321  DL_MCAN_setBitTime            
+00003731  DL_MCAN_setClockConfig        
+00003605  DL_MCAN_setExtIDAndMask       
+000037e9  DL_MCAN_setOpMode             
+00001ead  DL_MCAN_writeMsgRam           
+00003339  DL_MCAN_writeRxFIFOAck        
+000037cd  DL_SYSCTL_configFCC           
+00002245  DL_SYSCTL_configSYSPLL        
+00000abf  DMA_IRQHandler                
+20200158  DSG                           
+00000abf  Default_Handler               
+202000c6  FET_Status                    
+20200159  FETsEN                        
+2020015a  FGcommEn                      
+00000abf  GROUP0_IRQHandler             
+00000abf  GROUP1_IRQHandler             
+00003887  HOSTexit                      
+00000abf  HardFault_Handler             
+00000abf  I2C0_IRQHandler               
+000024d1  I2C1_IRQHandler               
+000018c9  I2C_ReadReg                   
+000027dd  I2C_WriteReg                  
+20200148  LD_Voltage                    
+2020014a  MFG_Status                    
+00000abf  NMI_Handler                   
+2020015b  OCC_Fault                     
+2020015c  OCD1_Fault                    
+2020015d  OCD2_Fault                    
+2020015e  OTC_Fault                     
+2020015f  OTD_Fault                     
+20200160  OV_Fault                      
+20200161  PCHG                          
+20200162  PDSG                          
+2020014c  Pack_Current                  
+2020014e  Pack_Voltage                  
+00000abf  PendSV_Handler                
+20200163  ProtectionsTriggered          
+00000abf  RTC_IRQHandler                
+202000f0  RX_32Byte                     
+20200150  RX_data                       
+0000388b  Reset_Handler                 
+20200164  SCD_Fault                     
+00000abf  SPI0_IRQHandler               
+00000abf  SPI1_IRQHandler               
+00000abf  SVC_Handler                   
+000031c1  SYSCFG_DL_GPIO_init           
+0000321d  SYSCFG_DL_I2C_0_init          
+000023f9  SYSCFG_DL_MCAN0_init          
+00000ac1  SYSCFG_DL_SYSCTL_SYSPLL_init  
+00002f1d  SYSCFG_DL_SYSCTL_init         
+00003755  SYSCFG_DL_init                
+00003379  SYSCFG_DL_initPower           
+20200152  Stack_Voltage                 
+00000abf  SysTick_Handler               
+00000abf  TIMA0_IRQHandler              
+00000abf  TIMA1_IRQHandler              
+00000abf  TIMG0_IRQHandler              
+00000abf  TIMG12_IRQHandler             
+00000abf  TIMG6_IRQHandler              
+00000abf  TIMG7_IRQHandler              
+00000abf  TIMG8_IRQHandler              
+20200134  Temperature                   
+00000abf  UART0_IRQHandler              
+00000abf  UART1_IRQHandler              
+00000abf  UART2_IRQHandler              
+00000abf  UART3_IRQHandler              
+20200165  UTC_Fault                     
+20200166  UTD_Fault                     
+20200167  UV_Fault                      
+20208000  __STACK_END                   
+00000200  __STACK_SIZE                  
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00003a3c  __TI_CINIT_Base               
+00003a4c  __TI_CINIT_Limit              
+00003a4c  __TI_CINIT_Warm               
+00003a28  __TI_Handler_Table_Base       
+00003a34  __TI_Handler_Table_Limit      
+000034ad  __TI_auto_init_nobinit_nopinit
+00002f99  __TI_decompress_lzss          
+0000382d  __TI_decompress_none          
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+00003801  __TI_zero_init_nomemset       
+000015b3  __adddf3                      
+00003021  __aeabi_d2f                   
+000015b3  __aeabi_dadd                  
+00002085  __aeabi_dmul                  
+000015a9  __aeabi_dsub                  
+00003599  __aeabi_f2iz                  
+00003101  __aeabi_fcmpeq                
+0000313d  __aeabi_fcmpge                
+00003151  __aeabi_fcmpgt                
+00003129  __aeabi_fcmple                
+00003115  __aeabi_fcmplt                
+00002d9d  __aeabi_fdiv                  
+00002c05  __aeabi_fmul                  
+00003665  __aeabi_i2d                   
+00003435  __aeabi_i2f                   
+0000173b  __aeabi_idiv0                 
+00003879  __aeabi_memcpy                
+00003879  __aeabi_memcpy4               
+00003879  __aeabi_memcpy8               
+000036b9  __aeabi_ui2f                  
+000033b9  __aeabi_uidiv                 
+000033b9  __aeabi_uidivmod              
+ffffffff  __binit__                     
+000034e9  __cmpsf2                      
+00002d9d  __divsf3                      
+000034e9  __eqsf2                       
+00003599  __fixsfsi                     
+00003665  __floatsidf                   
+00003435  __floatsisf                   
+000036b9  __floatunsisf                 
+00003471  __gesf2                       
+00003471  __gtsf2                       
+000034e9  __lesf2                       
+000034e9  __ltsf2                       
+UNDEFED   __mpu_init                    
+00002085  __muldf3                      
+00003525  __muldsi3                     
+00002c05  __mulsf3                      
+000034e9  __nesf2                       
+20207e00  __stack                       
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+000015a9  __subdf3                      
+00003021  __truncdfsf2                  
+000036e1  _c_int00_noargs               
+UNDEFED   _system_post_cinit            
+0000388f  _system_pre_init              
+00003881  abort                         
+20200110  batt                          
+ffffffff  binit                         
+00002725  bq_read_all                   
+000011c9  bq_read_word                  
+00002d19  delayUS                       
+202000c7  gI2cControllerStatus          
+20200000  gMCAN0Backup                  
+20200140  gPingRxCount                  
+202000b4  gRxCount                      
+202000b8  gRxLen                        
+20200098  gRxPacket                     
+202000bc  gTxCount                      
+202000c0  gTxLen                        
+20200122  gTxPacket                     
+00000000  interruptVectors              
+000013dd  main                          
+00002919  memcpy                        
+20200168  state                         
+202000c8  value_PFStatusA               
+202000c9  value_PFStatusB               
+202000ca  value_PFStatusC               
+202000cb  value_SafetyStatusA           
+202000cc  value_SafetyStatusB           
+202000cd  value_SafetyStatusC           
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000000  __TI_static_base__            
+00000000  interruptVectors              
+000000c1  BQ769x2_Init                  
+00000200  __STACK_SIZE                  
+00000abf  ADC0_IRQHandler               
+00000abf  ADC1_IRQHandler               
+00000abf  AES_IRQHandler                
+00000abf  DAC0_IRQHandler               
+00000abf  DMA_IRQHandler                
+00000abf  Default_Handler               
+00000abf  GROUP0_IRQHandler             
+00000abf  GROUP1_IRQHandler             
+00000abf  HardFault_Handler             
+00000abf  I2C0_IRQHandler               
+00000abf  NMI_Handler                   
+00000abf  PendSV_Handler                
+00000abf  RTC_IRQHandler                
+00000abf  SPI0_IRQHandler               
+00000abf  SPI1_IRQHandler               
+00000abf  SVC_Handler                   
+00000abf  SysTick_Handler               
+00000abf  TIMA0_IRQHandler              
+00000abf  TIMA1_IRQHandler              
+00000abf  TIMG0_IRQHandler              
+00000abf  TIMG12_IRQHandler             
+00000abf  TIMG6_IRQHandler              
+00000abf  TIMG7_IRQHandler              
+00000abf  TIMG8_IRQHandler              
+00000abf  UART0_IRQHandler              
+00000abf  UART1_IRQHandler              
+00000abf  UART2_IRQHandler              
+00000abf  UART3_IRQHandler              
+00000ac1  SYSCFG_DL_SYSCTL_SYSPLL_init  
+00000d69  CAN_BMS_send_soc_soh_stat     
+00000fb5  DL_MCAN_msgRAMConfig          
+000011c9  bq_read_word                  
+000013dd  main                          
+000015a9  __aeabi_dsub                  
+000015a9  __subdf3                      
+000015b3  __adddf3                      
+000015b3  __aeabi_dadd                  
+0000173b  __aeabi_idiv0                 
+0000173d  BQ769x2_ReadAllVoltages       
+000018c9  I2C_ReadReg                   
+00001a49  CAN_BMS_send_vcell            
+00001b7d  BQ769x2_ReadSafetyStatus      
+00001ca9  DL_MCAN_readMsgRam            
+00001db5  BQ769x2_ReadAllTemperatures   
+00001ead  DL_MCAN_writeMsgRam           
+00001fa1  DL_MCAN_config                
+00002085  __aeabi_dmul                  
+00002085  __muldf3                      
+00002169  DL_MCAN_init                  
+00002245  DL_SYSCTL_configSYSPLL        
+00002321  DL_MCAN_setBitTime            
+000023f9  SYSCFG_DL_MCAN0_init          
+000024d1  I2C1_IRQHandler               
+000025a5  CAN_BMS_send_temps            
+00002669  BQ769x2_ReadCBStatus          
+00002725  bq_read_all                   
+000027dd  I2C_WriteReg                  
+0000287d  CAN_BMS_send_all              
+00002919  memcpy                        
+000029b5  CAN_BMS_send_current          
+00002a4d  Charger_State                 
+00002ae5  BQ769x2_ReadPFStatus          
+00002b79  BQ769x2_ReadPassQ             
+00002c05  __aeabi_fmul                  
+00002c05  __mulsf3                      
+00002c91  CANFD0_IRQHandler             
+00002d19  delayUS                       
+00002d9d  __aeabi_fdiv                  
+00002d9d  __divsf3                      
+00002e21  CAN_BMS_send_vtot             
+00002ea1  CAN_BMS_handle_rx             
+00002f1d  SYSCFG_DL_SYSCTL_init         
+00002f99  __TI_decompress_lzss          
+00003015  DL_MCAN_getIntrStatus         
+00003021  __aeabi_d2f                   
+00003021  __truncdfsf2                  
+00003095  BQ769x2_ReadFETStatus         
+00003101  __aeabi_fcmpeq                
+00003115  __aeabi_fcmplt                
+00003129  __aeabi_fcmple                
+0000313d  __aeabi_fcmpge                
+00003151  __aeabi_fcmpgt                
+00003163  DL_I2C_fillControllerTXFIFO   
+000031c1  SYSCFG_DL_GPIO_init           
+0000321d  SYSCFG_DL_I2C_0_init          
+00003275  DL_MCAN_getRevisionId         
+000032b9  BQ769x2_ReadAlarmStatus       
+000032f9  BQ769x2_ReadCurrent           
+00003339  DL_MCAN_writeRxFIFOAck        
+00003379  SYSCFG_DL_initPower           
+000033b9  __aeabi_uidiv                 
+000033b9  __aeabi_uidivmod              
+000033f9  DL_I2C_flushControllerTXFIFO  
+00003435  __aeabi_i2f                   
+00003435  __floatsisf                   
+00003471  __gesf2                       
+00003471  __gtsf2                       
+000034ad  __TI_auto_init_nobinit_nopinit
+000034e9  __cmpsf2                      
+000034e9  __eqsf2                       
+000034e9  __lesf2                       
+000034e9  __ltsf2                       
+000034e9  __nesf2                       
+00003525  __muldsi3                     
+00003561  DL_MCAN_getRxFIFOStatus       
+00003599  __aeabi_f2iz                  
+00003599  __fixsfsi                     
+000035d1  DL_MCAN_TXBufAddReq           
+00003605  DL_MCAN_setExtIDAndMask       
+00003639  DL_MCAN_addExtMsgIDFilter     
+00003665  __aeabi_i2d                   
+00003665  __floatsidf                   
+00003691  CommandSubcommands            
+000036b9  __aeabi_ui2f                  
+000036b9  __floatunsisf                 
+000036e1  _c_int00_noargs               
+00003709  DL_I2C_setClockConfig         
+00003731  DL_MCAN_setClockConfig        
+00003755  SYSCFG_DL_init                
+00003779  DL_MCAN_enableIntr            
+00003795  DL_MCAN_enableIntrLine        
+000037b1  DL_MCAN_selectIntrLine        
+000037cd  DL_SYSCTL_configFCC           
+000037e9  DL_MCAN_setOpMode             
+00003801  __TI_zero_init_nomemset       
+00003819  DL_MCAN_clearIntrStatus       
+0000382d  __TI_decompress_none          
+00003841  DL_MCAN_getOpMode             
+00003851  DL_MCAN_isMemInitDone         
+00003861  DL_MCAN_getTxBufReqPend       
+0000386d  DL_Common_delayCycles         
+00003879  __aeabi_memcpy                
+00003879  __aeabi_memcpy4               
+00003879  __aeabi_memcpy8               
+00003881  abort                         
+00003886  C$$EXIT                       
+00003887  HOSTexit                      
+0000388b  Reset_Handler                 
+0000388f  _system_pre_init              
+00003a28  __TI_Handler_Table_Base       
+00003a34  __TI_Handler_Table_Limit      
+00003a3c  __TI_CINIT_Base               
+00003a4c  __TI_CINIT_Limit              
+00003a4c  __TI_CINIT_Warm               
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+20200000  gMCAN0Backup                  
+20200098  gRxPacket                     
+202000a8  AccumulatedCharge_Frac        
+202000ac  AccumulatedCharge_Int         
+202000b0  AccumulatedCharge_Time        
+202000b4  gRxCount                      
+202000b8  gRxLen                        
+202000bc  gTxCount                      
+202000c0  gTxLen                        
+202000c4  CB_ActiveCells                
+202000c6  FET_Status                    
+202000c7  gI2cControllerStatus          
+202000c8  value_PFStatusA               
+202000c9  value_PFStatusB               
+202000ca  value_PFStatusC               
+202000cb  value_SafetyStatusA           
+202000cc  value_SafetyStatusB           
+202000cd  value_SafetyStatusC           
+202000d0  CellVoltage                   
+202000f0  RX_32Byte                     
+20200110  batt                          
+20200122  gTxPacket                     
+20200132  AlarmBits                     
+20200134  Temperature                   
+20200140  gPingRxCount                  
+20200144  Batt_Status                   
+20200148  LD_Voltage                    
+2020014a  MFG_Status                    
+2020014c  Pack_Current                  
+2020014e  Pack_Voltage                  
+20200150  RX_data                       
+20200152  Stack_Voltage                 
+20200154  BQcommEn                      
+20200155  CANcommEn                     
+20200156  CHG                           
+20200157  DCDC_EN                       
+20200158  DSG                           
+20200159  FETsEN                        
+2020015a  FGcommEn                      
+2020015b  OCC_Fault                     
+2020015c  OCD1_Fault                    
+2020015d  OCD2_Fault                    
+2020015e  OTC_Fault                     
+2020015f  OTD_Fault                     
+20200160  OV_Fault                      
+20200161  PCHG                          
+20200162  PDSG                          
+20200163  ProtectionsTriggered          
+20200164  SCD_Fault                     
+20200165  UTC_Fault                     
+20200166  UTD_Fault                     
+20200167  UV_Fault                      
+20200168  state                         
+20207e00  __stack                       
+20208000  __STACK_END                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[223 symbols]

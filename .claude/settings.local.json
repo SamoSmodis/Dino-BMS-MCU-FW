@@ -1,0 +1,33 @@
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Read(//C/ti/ccs2050/ccs/theia/resources/ai/**)",
+      "mcp__ccs-debug__continue",
+      "mcp__ccs-debug__getDebugSessions",
+      "mcp__ccs-debug__evaluate",
+      "mcp__ccs-debug__getVariables",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.ti.com)",
+      "WebSearch",
+      "WebFetch(domain:dev1-bms.readthedocs.io)",
+      "WebFetch(domain:e2e.ti.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(curl -s \"https://api.github.com/repos/vedderb/bldc/git/refs/tags\")",
+      "Bash(curl -s \"https://api.github.com/repos/vedderb/bldc/branches\")",
+      "Bash(curl -s \"https://api.github.com/repos/vedderb/bldc/branches?per_page=100\")",
+      "Bash(curl -v \"https://api.github.com/repos/vedderb/bldc/branches?per_page=100\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://raw.githubusercontent.com/vedderb/bldc/release_6_02/comm_can.c\")",
+      "Bash(curl -s \"https://api.github.com/repos/vedderb/bldc/contents/?ref=release_6_02\")",
+      "Bash(curl -s \"https://api.github.com/repos/vedderb/bldc/contents/?ref=release_6_05\")",
+      "Bash(curl -s \"https://api.github.com/repos/vedderb/bldc/branches?per_page=100&page=1\")",
+      "WebFetch(domain:fungineers.us)",
+      "Bash(find \"c:\\\\Users\\\\smodi\\\\OneDrive\\\\Dokumenti\\\\13 Freelance\\\\02 Projekti\\\\92 Dino Trovatteli - USB Charger & BMS\\\\Design\\\\04_Firmware\\\\vesc_bms_fw-main\\\\vesc_bms_fw-main\" -type f -name \"*.c\" -o -name \"*.h\")",
+      "Bash(find \"c:\\\\Users\\\\smodi\\\\OneDrive\\\\Dokumenti\\\\13 Freelance\\\\02 Projekti\\\\92 Dino Trovatteli - USB Charger & BMS\\\\Design\\\\04_Firmware\\\\vesc_bms_fw-main\\\\vesc_bms_fw-main\" -maxdepth 1 -type f \\\\\\( -name \"*.c\" -o -name \"*.h\" \\\\\\))"
+    ],
+    "ask": []
+  }
+}

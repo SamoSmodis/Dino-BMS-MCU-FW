@@ -1,0 +1,51 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "bq769x2_control_i2c_LP_MSPM0G3507_nortos_ticlang",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "bq769x2_control_i2c_LP_MSPM0G3507_nortos_ticlang",
+                "resourceId": "/bq769x2_control_i2c_LP_MSPM0G3507_nortos_ticlang"
+            }
+        },
+        {
+            "name": "mcan_message_rx_LP_MSPM0G3507_nortos_ticlang",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "mcan_message_rx_LP_MSPM0G3507_nortos_ticlang",
+                "resourceId": "/mcan_message_rx_LP_MSPM0G3507_nortos_ticlang"
+            },
+            "connections": [
+                {
+                    "name": "Texas Instruments XDS110 USB Debug Probe",
+                    "cores": [
+                        {
+                            "name": "CORTEX_M0P",
+                            "debuggerSettings": {
+                                "data": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<PropertyValues/>\n"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ConnectedTargets.ccxml",
+            "type": "ccs-debug",
+            "request": "launch",
+            "targetConfig": "${targetConfigFolder}\\ConnectedTargets.ccxml"
+        },
+        {
+            "name": "BMS_MCU_FW_v03",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "BMS_MCU_FW_v03",
+                "resourceId": "/BMS_MCU_FW_v03"
+            }
+        }
+    ]
+}
